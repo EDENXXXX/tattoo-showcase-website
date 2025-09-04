@@ -1,0 +1,60 @@
+<svg width="300" height="400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="owlGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b4513;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#a0522d;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8b4513;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="featherGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#d2691e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8b4513;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="300" height="400" fill="#f8f9fa"/>
+  
+  <!-- Owl body -->
+  <ellipse cx="150" cy="200" rx="80" ry="120" fill="url(#owlGrad)" stroke="#000" stroke-width="3"/>
+  
+  <!-- Owl head -->
+  <circle cx="150" cy="120" r="60" fill="url(#owlGrad)" stroke="#000" stroke-width="3"/>
+  
+  <!-- Owl ears -->
+  <path d="M 120 80 Q 130 60 140 80 Q 130 100 120 80" fill="url(#owlGrad)" stroke="#000" stroke-width="2"/>
+  <path d="M 160 80 Q 170 60 180 80 Q 170 100 160 80" fill="url(#owlGrad)" stroke="#000" stroke-width="2"/>
+  
+  <!-- Owl eyes -->
+  <circle cx="130" cy="110" r="20" fill="#fff" stroke="#000" stroke-width="3"/>
+  <circle cx="170" cy="110" r="20" fill="#fff" stroke="#000" stroke-width="3"/>
+  <circle cx="130" cy="110" r="12" fill="#000"/>
+  <circle cx="170" cy="110" r="12" fill="#000"/>
+  <circle cx="130" cy="110" r="6" fill="#fff"/>
+  <circle cx="170" cy="110" r="6" fill="#fff"/>
+  
+  <!-- Owl beak -->
+  <path d="M 150 130 Q 145 140 150 150 Q 155 140 150 130" fill="#f39c12" stroke="#000" stroke-width="2"/>
+  
+  <!-- Owl wings -->
+  <ellipse cx="100" cy="200" rx="40" ry="80" fill="url(#featherGrad)" stroke="#000" stroke-width="2" transform="rotate(-30 100 200)"/>
+  <ellipse cx="200" cy="200" rx="40" ry="80" fill="url(#featherGrad)" stroke="#000" stroke-width="2" transform="rotate(30 200 200)"/>
+  
+  <!-- Feather details -->
+  <path d="M 80 180 Q 90 170 100 180 Q 90 190 80 180" fill="#8b4513" stroke="#000" stroke-width="1"/>
+  <path d="M 200 180 Q 210 170 220 180 Q 210 190 200 180" fill="#8b4513" stroke="#000" stroke-width="1"/>
+  
+  <!-- Owl talons -->
+  <path d="M 130 320 L 125 340 L 130 330 L 135 340 L 130 320" fill="#f39c12" stroke="#000" stroke-width="2"/>
+  <path d="M 150 320 L 145 340 L 150 330 L 155 340 L 150 320" fill="#f39c12" stroke="#000" stroke-width="2"/>
+  <path d="M 170 320 L 165 340 L 170 330 L 175 340 L 170 320" fill="#f39c12" stroke="#000" stroke-width="2"/>
+  
+  <!-- Branch -->
+  <line x1="50" y1="340" x2="250" y2="340" stroke="#8b4513" stroke-width="8"/>
+  <line x1="60" y1="350" x2="80" y2="360" stroke="#8b4513" stroke-width="4"/>
+  <line x1="220" y1="350" x2="240" y2="360" stroke="#8b4513" stroke-width="4"/>
+  
+  <!-- Decorative elements -->
+  <circle cx="80" cy="80" r="8" fill="#e74c3c" stroke="#000" stroke-width="2"/>
+  <circle cx="220" cy="80" r="8" fill="#e74c3c" stroke="#000" stroke-width="2"/>
+  <circle cx="150" cy="50" r="6" fill="#e74c3c" stroke="#000" stroke-width="2"/>
+</svg>

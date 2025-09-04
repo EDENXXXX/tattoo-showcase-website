@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Tattoo Showcase</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Admin Panel</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#tattoos" class="nav-item active" data-section="tattoos">
+                    <span class="nav-icon">🎨</span>
+                    <span>Manage Tattoos</span>
+                </a>
+                <a href="#comments" class="nav-item" data-section="comments">
+                    <span class="nav-icon">💬</span>
+                    <span>Manage Comments</span>
+                </a>
+                <a href="#scraping" class="nav-item" data-section="scraping">
+                    <span class="nav-icon">🕷️</span>
+                    <span>Content Scraping</span>
+                </a>
+                <a href="#settings" class="nav-item" data-section="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 头部 -->
+            <header class="content-header">
+                <h1 id="page-title">Manage Tattoos</h1>
+                <div class="header-actions">
+                    <button id="add-tattoo-btn" class="btn btn-primary">Add New Tattoo</button>
+                </div>
+            </header>
+
+            <!-- 刺青管理部分 -->
+            <section id="tattoos-section" class="content-section active">
+                <div class="section-header">
+                    <div class="search-box">
+                        <input type="text" id="tattoo-search" placeholder="Search tattoos...">
+                        <button class="search-btn">🔍</button>
+                    </div>
+                    <div class="filter-box">
+                        <select id="category-filter">
+                            <option value="">All Categories</option>
+                            <option value="traditional">Traditional</option>
+                            <option value="realistic">Realistic</option>
+                            <option value="geometric">Geometric</option>
+                            <option value="watercolor">Watercolor</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="tattoos-grid" id="tattoos-grid">
+                    <!-- 刺青列表将通过JavaScript动态加载 -->
+                </div>
+            </section>
+
+            <!-- 评论管理部分 -->
+            <section id="comments-section" class="content-section">
+                <div class="section-header">
+                    <div class="search-box">
+                        <input type="text" id="comment-search" placeholder="Search comments...">
+                        <button class="search-btn">🔍</button>
+                    </div>
+                </div>
+
+                <div class="comments-list" id="comments-list">
+                    <!-- 评论列表将通过JavaScript动态加载 -->
+                </div>
+            </section>
+
+            <!-- 抓取管理部分 -->
+            <section id="scraping-section" class="content-section">
+                <div class="scraping-content">
+                    <h2>Content Scraping</h2>
+                    
+                    <div class="scraping-controls">
+                        <div class="scraping-form">
+                            <h3>Manual Scraping</h3>
+                                                    <div class="form-group">
+                            <label for="scrape-platform">Platform</label>
+                            <select id="scrape-platform">
+                                <option value="both">Both Instagram & 小红书</option>
+                                <option value="instagram">Instagram Only</option>
+                                <option value="xiaohongshu">小红书 Only</option>
+                            </select>
+                        </div>
+                            <div class="form-group">
+                                <label for="scrape-hashtags">Keywords (comma separated)</label>
+                                <input type="text" id="scrape-hashtags" value="tattoo,tattooart,ink,刺青,纹身,纹身图案" placeholder="tattoo,tattooart,ink,刺青,纹身">
+                            </div>
+                            <button class="btn btn-primary" id="start-scraping">Start Scraping</button>
+                        </div>
+                        
+                        <div class="scraping-status">
+                            <h3>Scraping Status</h3>
+                            <div id="scraping-status" class="status-indicator">
+                                <span class="status-dot"></span>
+                                <span class="status-text">Ready</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="scraping-logs">
+                        <h3>Recent Scraping Logs</h3>
+                        <div id="scraping-logs-list" class="logs-list">
+                            <!-- 日志将通过JavaScript动态加载 -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 设置部分 -->
+            <section id="settings-section" class="content-section">
+                <div class="settings-content">
+                    <h2>System Settings</h2>
+                    <div class="settings-group">
+                        <h3>General</h3>
+                        <div class="setting-item">
+                            <label>Site Title</label>
+                            <input type="text" id="site-title" value="Tattoo Showcase">
+                        </div>
+                        <div class="setting-item">
+                            <label>Max File Size (MB)</label>
+                            <input type="number" id="max-file-size" value="5">
+                        </div>
+                    </div>
+                    <div class="settings-group">
+                        <h3>Comments</h3>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="enable-comments" checked>
+                                Enable Comments
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="moderate-comments">
+                                Moderate Comments
+                            </label>
+                        </div>
+                    </div>
+                    <div class="settings-group">
+                        <h3>Auto Scraping</h3>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="auto-scraping" checked>
+                                Enable Auto Scraping (Daily at 2 AM)
+                            </label>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="save-settings">Save Settings</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 添加/编辑刺青模态框 -->
+    <div id="tattoo-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Add New Tattoo</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="tattoo-form" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="tattoo-image">Image *</label>
+                        <input type="file" id="tattoo-image" name="image" accept="image/*" required>
+                        <div class="image-preview" id="image-preview"></div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="title-en">Title (English) *</label>
+                            <input type="text" id="title-en" name="title_en" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="title-es">Title (Spanish) *</label>
+                            <input type="text" id="title-es" name="title_es" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="description-en">Description (English)</label>
+                            <textarea id="description-en" name="description_en" rows="4"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="description-es">Description (Spanish)</label>
+                            <textarea id="description-es" name="description_es" rows="4"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" name="category">
+                            <option value="">Select Category</option>
+                            <option value="traditional">Traditional</option>
+                            <option value="realistic">Realistic</option>
+                            <option value="geometric">Geometric</option>
+                            <option value="watercolor">Watercolor</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-btn">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="save-btn">Save Tattoo</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 确认删除模态框 -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h2>Confirm Delete</h2>
+            </div>
+            <div class="modal-body">
+                <p id="delete-message">Are you sure you want to delete this item?</p>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-delete">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="confirm-delete">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载指示器 -->
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/admin.js"></script>
+</body>
+</html>

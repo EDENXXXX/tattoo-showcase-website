@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>发型试戴 - HairTry</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-cut"></i>
+                <h1>发型试戴</h1>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">首页</a>
+                <a href="#gallery" class="nav-link">发型库</a>
+                <a href="#about" class="nav-link">关于</a>
+            </nav>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 上传区域 -->
+            <section class="upload-section" id="home">
+                <div class="upload-container">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                            <h3>上传您的照片</h3>
+                            <p>支持 JPG、PNG 格式，建议正面清晰照片</p>
+                            <button class="upload-btn" id="uploadBtn">选择照片</button>
+                            <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+                    
+                    <!-- 预览区域 -->
+                    <div class="preview-container" id="previewContainer" style="display: none;">
+                        <div class="image-preview">
+                            <canvas id="previewCanvas"></canvas>
+                            <div class="face-overlay" id="faceOverlay"></div>
+                        </div>
+                        <div class="controls">
+                            <button class="btn btn-secondary" id="resetBtn">重新上传</button>
+                            <button class="btn btn-primary" id="tryHairBtn">开始试戴</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 发型选择区域 -->
+            <section class="hair-selection" id="hairSelection" style="display: none;">
+                <div class="section-header">
+                    <h2>选择发型</h2>
+                    <p>点击发型即可预览效果</p>
+                </div>
+                
+                <div class="hair-categories">
+                    <button class="category-btn active" data-category="all">全部</button>
+                    <button class="category-btn" data-category="short">短发</button>
+                    <button class="category-btn" data-category="medium">中发</button>
+                    <button class="category-btn" data-category="long">长发</button>
+                    <button class="category-btn" data-category="curly">卷发</button>
+                </div>
+
+                <div class="hair-grid" id="hairGrid">
+                    <!-- 发型选项将通过 JavaScript 动态生成 -->
+                </div>
+            </section>
+
+            <!-- 结果展示区域 -->
+            <section class="result-section" id="resultSection" style="display: none;">
+                <div class="result-container">
+                    <div class="result-image">
+                        <canvas id="resultCanvas"></canvas>
+                    </div>
+                    <div class="result-actions">
+                        <button class="btn btn-primary" id="downloadBtn">
+                            <i class="fas fa-download"></i> 下载图片
+                        </button>
+                        <button class="btn btn-secondary" id="tryAnotherBtn">
+                            <i class="fas fa-redo"></i> 试戴其他发型
+                        </button>
+                        <button class="btn btn-outline" id="shareBtn">
+                            <i class="fas fa-share"></i> 分享
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 发型库页面 -->
+        <section class="gallery-section" id="gallery" style="display: none;">
+            <div class="section-header">
+                <h2>发型库</h2>
+                <p>浏览所有可用的发型样式</p>
+            </div>
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- 发型库内容将通过 JavaScript 动态生成 -->
+            </div>
+        </section>
+
+        <!-- 关于页面 -->
+        <section class="about-section" id="about" style="display: none;">
+            <div class="about-content">
+                <h2>关于发型试戴</h2>
+                <p>这是一个基于 AI 技术的发型试戴应用，让您可以在不剪发的情况下预览不同发型的效果。</p>
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-magic"></i>
+                        <h3>AI 智能识别</h3>
+                        <p>自动识别人脸轮廓，精准定位发型位置</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-palette"></i>
+                        <h3>丰富发型库</h3>
+                        <p>提供多种风格的发型供您选择</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>响应式设计</h3>
+                        <p>支持手机、平板、电脑等多种设备</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 底部 -->
+        <footer class="footer">
+            <p>&copy; 2024 发型试戴. 让换发型变得简单有趣</p>
+        </footer>
+    </div>
+
+    <!-- 加载提示 -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>正在处理中...</p>
+        </div>
+    </div>
+
+    <!-- 提示消息 -->
+    <div class="toast" id="toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+

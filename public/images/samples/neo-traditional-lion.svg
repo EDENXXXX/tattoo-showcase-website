@@ -1,0 +1,57 @@
+<svg width="300" height="400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="lionGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f39c12;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#e67e22;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#d35400;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="maneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f1c40f;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f39c12;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="300" height="400" fill="#f8f9fa"/>
+  
+  <!-- Lion mane -->
+  <circle cx="150" cy="150" r="70" fill="url(#maneGrad)" stroke="#000" stroke-width="3"/>
+  
+  <!-- Lion face -->
+  <circle cx="150" cy="160" r="50" fill="url(#lionGrad)" stroke="#000" stroke-width="3"/>
+  
+  <!-- Lion ears -->
+  <circle cx="120" cy="120" r="15" fill="url(#lionGrad)" stroke="#000" stroke-width="2"/>
+  <circle cx="180" cy="120" r="15" fill="url(#lionGrad)" stroke="#000" stroke-width="2"/>
+  
+  <!-- Lion eyes -->
+  <ellipse cx="135" cy="150" rx="8" ry="12" fill="#fff" stroke="#000" stroke-width="2"/>
+  <ellipse cx="165" cy="150" rx="8" ry="12" fill="#fff" stroke="#000" stroke-width="2"/>
+  <circle cx="135" cy="150" r="4" fill="#000"/>
+  <circle cx="165" cy="150" r="4" fill="#000"/>
+  <circle cx="135" cy="150" r="2" fill="#fff"/>
+  <circle cx="165" cy="150" r="2" fill="#fff"/>
+  
+  <!-- Lion nose -->
+  <path d="M 150 170 Q 145 180 150 190 Q 155 180 150 170" fill="#000"/>
+  
+  <!-- Lion mouth -->
+  <path d="M 150 190 Q 140 200 130 195" stroke="#000" stroke-width="3" fill="none"/>
+  <path d="M 150 190 Q 160 200 170 195" stroke="#000" stroke-width="3" fill="none"/>
+  
+  <!-- Lion whiskers -->
+  <line x1="100" y1="160" x2="120" y2="165" stroke="#000" stroke-width="2"/>
+  <line x1="100" y1="170" x2="120" y2="170" stroke="#000" stroke-width="2"/>
+  <line x1="100" y1="180" x2="120" y2="175" stroke="#000" stroke-width="2"/>
+  <line x1="200" y1="160" x2="180" y2="165" stroke="#000" stroke-width="2"/>
+  <line x1="200" y1="170" x2="180" y2="170" stroke="#000" stroke-width="2"/>
+  <line x1="200" y1="180" x2="180" y2="175" stroke="#000" stroke-width="2"/>
+  
+  <!-- Decorative elements -->
+  <circle cx="80" cy="80" r="12" fill="#e74c3c" stroke="#000" stroke-width="2"/>
+  <circle cx="220" cy="80" r="12" fill="#e74c3c" stroke="#000" stroke-width="2"/>
+  <circle cx="150" cy="60" r="10" fill="#e74c3c" stroke="#000" stroke-width="2"/>
+  
+  <!-- Ornamental border -->
+  <rect x="20" y="20" width="260" height="360" fill="none" stroke="#000" stroke-width="4" rx="10"/>
+</svg>

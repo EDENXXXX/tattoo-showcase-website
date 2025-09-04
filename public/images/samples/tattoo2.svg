@@ -1,0 +1,16 @@
+<svg width="400" height="400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="400" fill="#f8f9fa"/>
+  <defs>
+    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e74c3c;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#f39c12;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e67e22;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <circle cx="200" cy="200" r="120" fill="url(#grad2)"/>
+  <path d="M 150 150 L 200 120 L 250 150 L 240 200 L 200 230 L 160 200 Z" fill="#fff" opacity="0.8"/>
+  <circle cx="200" cy="200" r="30" fill="#fff"/>
+  <circle cx="200" cy="200" r="15" fill="url(#grad2)"/>
+  <text x="200" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#2c3e50">Anime Character Tattoo</text>
+</svg>
+
